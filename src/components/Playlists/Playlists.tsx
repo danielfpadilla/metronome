@@ -73,6 +73,8 @@ export function Playlists() {
             value={newName}
             onChange={(e) => setNewName(e.target.value)}
             placeholder="Playlist name"
+            aria-label="Playlist name"
+            autoFocus
             className="flex-1 px-3 py-2.5 bg-[#1a1a24] border border-[#333] rounded-lg text-white text-sm focus:outline-none focus:border-[#00e0c6]"
             onKeyDown={(e) => e.key === 'Enter' && handleCreate()}
           />
@@ -98,7 +100,7 @@ export function Playlists() {
         </div>
       ) : playlists.length === 0 ? (
         <div className="flex flex-col items-center justify-center py-16 gap-4 text-center">
-          <div className="text-5xl text-[var(--ink-3)]">♫</div>
+          <div className="text-5xl text-[var(--ink-3)]" aria-hidden="true">♫</div>
           <div>
             <p className="text-[var(--ink)] font-medium mb-1">No playlists yet</p>
             <p className="text-[var(--ink-3)] text-sm">Create your first playlist to organize tracks</p>

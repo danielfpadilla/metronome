@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useTracks } from '@/hooks/useTracks';
+import { useEscapeKey } from '@/hooks/useEscapeKey';
 import { TrackCard } from './TrackCard';
 import { AddTrackModal } from './AddTrackModal';
 import { EditTrackModal } from './EditTrackModal';
@@ -17,6 +18,8 @@ export function Library() {
   const [sourceFilter, setSourceFilter] = useState<'all' | 'youtube' | 'manual'>('all');
   const [bpmRange, setBpmRange] = useState<[number, number]>([0, 240]);
   const navigate = useNavigate();
+
+  useEscapeKey(() => setPlayingTrack(null), !!playingTrack);
 
   const filtered = tracks.filter((t) => {
     const matchesSearch = t.title.toLowerCase().includes(search.toLowerCase());
@@ -37,7 +40,7 @@ export function Library() {
     if (tracks.length === 0) {
       return (
         <div className="flex flex-col items-center justify-center py-16 gap-4 text-center">
-          <div className="text-5xl text-[var(--ink-3)]">♪</div>
+          <div className="text-5xl text-[var(--ink-3)]" aria-hidden="true">♪</div>
           <div>
             <p className="text-[var(--ink)] font-medium mb-1">No tracks yet</p>
             <p className="text-[var(--ink-3)] text-sm">Add your first track to get started</p>
@@ -102,12 +105,13 @@ export function Library() {
         type="text"
         value={search}
         onChange={(e) => setSearch(e.target.value)}
-        placeholder="Search tracks..."
+        placeholder="Search tracks..." aria-label="Search tracks"
         className="w-full px-3 py-2.5 bg-[var(--surface)] border border-[var(--line)] rounded-lg text-[var(--ink)] text-sm mb-4 focus:outline-none focus:border-[var(--accent)] transition-colors placeholder:text-[var(--ink-3)]"
       />
 
       <div className="flex gap-2 mb-4 flex-wrap">
         <select
+          aria-label="Filter by source"
           value={sourceFilter}
           onChange={(e) => setSourceFilter(e.target.value as any)}
           className="px-3 py-2 bg-[var(--surface)] border border-[var(--line)] rounded-lg text-[var(--ink)] text-sm focus:outline-none focus:border-[var(--accent)] transition-colors"
@@ -118,14 +122,14 @@ export function Library() {
         </select>
         <input
           type="number"
-          placeholder="Min BPM"
+          placeholder="Min BPM" aria-label="Minimum BPM"
           value={bpmRange[0] || ''}
           onChange={(e) => setBpmRange([Number(e.target.value) || 0, bpmRange[1]])}
           className="w-20 px-2 py-2 bg-[var(--surface)] border border-[var(--line)] rounded-lg text-[var(--ink)] text-sm focus:outline-none focus:border-[var(--accent)] transition-colors"
         />
         <input
           type="number"
-          placeholder="Max BPM"
+          placeholder="Max BPM" aria-label="Maximum BPM"
           value={bpmRange[1] === 240 ? '' : bpmRange[1]}
           onChange={(e) => setBpmRange([bpmRange[0], Number(e.target.value) || 240])}
           className="w-20 px-2 py-2 bg-[var(--surface)] border border-[var(--line)] rounded-lg text-[var(--ink)] text-sm focus:outline-none focus:border-[var(--accent)] transition-colors"
@@ -150,9 +154,9 @@ export function Library() {
 
       {playingTrack && playingTrack.youtube_url && extractVideoId(playingTrack.youtube_url) && (
         <div className="fixed inset-0 bg-black/80 flex items-center justify-center z-50 p-4">
-          <div className="bg-[var(--surface)] rounded-xl p-6 w-full max-w-2xl border border-[var(--line)] max-h-[90vh] overflow-y-auto">
+          <div role="dialog" aria-modal="true" aria-labelledby="youtube-player-title" className="bg-[var(--surface)] rounded-xl p-6 w-full max-w-2xl border border-[var(--line)] max-h-[90dvh] overflow-y-auto">
             <div className="flex justify-between items-center mb-4">
-              <h2 className="text-lg font-bold text-[var(--ink)] truncate pr-4">{playingTrack.title}</h2>
+              <h2 id="youtube-player-title" className="text-lg font-bold text-[var(--ink)] truncate pr-4">{playingTrack.title}</h2>
               <button
                 onClick={() => setPlayingTrack(null)}
                 className="text-[var(--ink-3)] hover:text-[var(--ink)] transition-colors text-xl flex-shrink-0"

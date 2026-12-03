@@ -40,7 +40,7 @@ export function BeatAccentBar({ timeSignature, accentPattern, onChange, previewS
             onClick={() => cycleLevel(i)}
             className={`w-12 h-12 rounded-lg border-2 flex flex-col items-center justify-center transition-all ${
               level === 0
-                ? 'border-[#333] bg-[#0f0f14] text-[#555]'
+                ? 'border-[#333] bg-[#0f0f14] text-[var(--ink-3)]'
                 : level === 1
                 ? 'border-[#555] bg-[#1a1a24] text-[#888]'
                 : level === 2

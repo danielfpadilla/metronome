@@ -114,6 +114,7 @@ export function PlaylistPlayer({ initialPlaylistId, onBpmChange, onSettingsChang
         <div className="flex items-center gap-2 px-3 py-2">
           <span className="text-[var(--ink-3)] text-xs">♫</span>
           <select
+            aria-label="Select playlist"
             value=""
             onChange={(e) => {
               if (e.target.value) {

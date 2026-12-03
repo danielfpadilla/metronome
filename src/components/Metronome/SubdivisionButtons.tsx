@@ -31,7 +31,7 @@ export function SubdivisionButtons({ value, onChange }: SubdivisionButtonsProps)
               ? 'bg-[var(--surface-2)] border-[var(--accent)] text-[var(--accent)]'
               : 'bg-[var(--base)] border-[var(--line)] text-[var(--ink-3)] hover:border-[var(--line-2)] hover:text-[var(--ink)]'
           }`}
-          aria-label={titles[s]}
+          aria-label={`${labels[s]} ${titles[s]}`}
           aria-pressed={value === s}
         >
           {labels[s]}

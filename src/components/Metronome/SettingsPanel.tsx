@@ -1,4 +1,5 @@
 import { useEffect } from 'react';
+import { useEscapeKey } from '@/hooks/useEscapeKey';
 
 export interface MetronomeSettings {
   countIn: boolean;
@@ -42,13 +43,15 @@ export function SettingsPanel({ isOpen, onClose, settings, onChange, previewSoun
     document.documentElement.classList.toggle('dark', settings.theme === 'dark');
   }, [settings.theme]);
 
+  useEscapeKey(onClose, isOpen);
+
   if (!isOpen) return null;
 
   return (
     <div className="fixed inset-0 bg-black/70 flex items-center justify-center z-50 p-4">
-      <div className="bg-[var(--surface)] rounded-xl p-6 w-full max-w-md max-h-[80vh] overflow-y-auto border border-[var(--line)]">
+      <div role="dialog" aria-modal="true" aria-labelledby="settings-title" className="bg-[var(--surface)] rounded-xl p-6 w-full max-w-md max-h-[80dvh] overflow-y-auto border border-[var(--line)]">
         <div className="flex justify-between items-center mb-4">
-          <h2 className="text-xl font-bold text-[var(--ink)]">Settings</h2>
+          <h2 id="settings-title" className="text-xl font-bold text-[var(--ink)]">Settings</h2>
           <button onClick={onClose} className="text-[var(--ink-3)] hover:text-[var(--ink)] transition-colors" aria-label="Close">✕</button>
         </div>
 
@@ -84,12 +87,14 @@ export function SettingsPanel({ isOpen, onClose, settings, onChange, previewSoun
             <div className="flex gap-1">
               <button
                 onClick={() => onChange({ theme: 'dark' })}
+                aria-pressed={settings.theme === 'dark'}
                 className={`px-3 py-1 text-xs rounded ${settings.theme === 'dark' ? 'bg-[#00e0c6] text-[#0f0f14]' : 'bg-[#0f0f14] text-[#888]'}`}
               >
                 Dark
               </button>
               <button
                 onClick={() => onChange({ theme: 'light' })}
+                aria-pressed={settings.theme === 'light'}
                 className={`px-3 py-1 text-xs rounded ${settings.theme === 'light' ? 'bg-[#00e0c6] text-[#0f0f14]' : 'bg-[#0f0f14] text-[#888]'}`}
               >
                 Light
@@ -105,6 +110,7 @@ export function SettingsPanel({ isOpen, onClose, settings, onChange, previewSoun
                 <button
                   key={value}
                   onClick={() => onChange({ soundType: value })}
+                  aria-pressed={settings.soundType === value}
                   className={`px-3 py-1 text-xs rounded ${settings.soundType === value ? 'bg-[#00e0c6] text-[#0f0f14]' : 'bg-[#0f0f14] text-[#888]'}`}
                 >
                   {label}

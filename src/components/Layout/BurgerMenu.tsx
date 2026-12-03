@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
+import { useEscapeKey } from '@/hooks/useEscapeKey';
 
 const NAV_ITEMS = [
   { path: '/', label: 'Metronome', icon: '♪' },
@@ -11,6 +12,8 @@ export function BurgerMenu() {
   const [isOpen, setIsOpen] = useState(false);
   const location = useLocation();
   const navigate = useNavigate();
+
+  useEscapeKey(() => setIsOpen(false), isOpen);
 
   const isSettingsActive = location.pathname === '/' && new URLSearchParams(location.search).get('settings') === '1';
 
@@ -28,7 +31,7 @@ export function BurgerMenu() {
       aria-label={item.label}
       aria-current={location.pathname === item.path ? 'page' : undefined}
     >
-      <span className="text-lg">{item.icon}</span>
+      <span aria-hidden="true" className="text-lg">{item.icon}</span>
     </button>
   );
 
@@ -41,7 +44,7 @@ export function BurgerMenu() {
         aria-label={isOpen ? 'Close menu' : 'Open menu'}
         aria-expanded={isOpen}
       >
-        <span className="text-xl leading-none">{isOpen ? '✕' : '☰'}</span>
+        <span aria-hidden="true" className="text-xl leading-none">{isOpen ? '✕' : '☰'}</span>
       </button>
 
       {/* Speed dial actions */}
@@ -55,7 +58,7 @@ export function BurgerMenu() {
             }`}
             aria-label="Settings"
           >
-            <span className="text-lg">⚙</span>
+            <span aria-hidden="true" className="text-lg">⚙</span>
           </button>
         </div>
       )}

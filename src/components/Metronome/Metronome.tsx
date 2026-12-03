@@ -159,7 +159,7 @@ export function Metronome() {
       {/* Top controls */}
       <div className="px-4 py-3 border-b border-[var(--line)]">
         <div className="flex flex-col items-center mb-3">
-          <div className="h-9 flex items-center justify-center text-[var(--ink)] font-bold text-xs">Metronome</div>
+          <h1 className="h-9 flex items-center justify-center text-[var(--ink)] font-bold text-xs">Metronome</h1>
           <BpmDisplay
             bpm={metro.bpm}
             flash={flashNumbers}
@@ -171,8 +171,9 @@ export function Metronome() {
 
         {/* Time signature selector */}
         <div className="flex items-center justify-center gap-2 mb-2">
-          <span className="text-xs text-[var(--ink-3)]">Time Signature:</span>
+          <label htmlFor="time-signature" className="text-xs text-[var(--ink-3)]">Time Signature:</label>
           <select
+            id="time-signature"
             value={metro.timeSignature}
             onChange={(e) => metro.setTimeSignature(e.target.value as TimeSignature)}
             className="bg-[var(--surface)] border border-[var(--line)] text-[var(--ink)] text-xs rounded px-2 py-1 focus:outline-none focus:border-[var(--accent)] transition-colors"
@@ -217,7 +218,7 @@ export function Metronome() {
       {/* Tap wheel + visual beat indicator */}
       <div className="flex-1 flex flex-col items-center justify-center p-2 min-h-0 gap-2">
         {settings.pendulum ? (
-          <div className="pendulum">
+          <div className="pendulum" aria-hidden="true">
             <div
               className="pendulum-rod"
               style={{ animationDuration: `${2 * (60 / metro.bpm)}s` }}
@@ -228,7 +229,7 @@ export function Metronome() {
           <TapWheel onTap={handleTap} onRotate={(delta) => { const newBpm = Math.max(40, Math.min(240, bpmRef.current + delta)); bpmRef.current = newBpm; metro.setBpm(newBpm); }} size={wheelSize} />
         )}
         {/* Visual beat indicator */}
-        <div className="flex gap-2">
+        <div className="flex gap-2" aria-hidden="true">
           {Array.from({ length: parseInt(metro.timeSignature.split('/')[0]) }).map((_, i) => (
             <div
               key={i}

@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { isValidYouTubeUrl } from '@/utils/youtube';
+import { useEscapeKey } from '@/hooks/useEscapeKey';
 
 interface AddTrackModalProps {
   isOpen: boolean;
@@ -15,6 +16,8 @@ export function AddTrackModal({ isOpen, onClose, onAddYouTube, onAddManual }: Ad
   const [bpm, setBpm] = useState(120);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+
+  useEscapeKey(onClose, isOpen);
 
   if (!isOpen) return null;
 
@@ -47,16 +50,17 @@ export function AddTrackModal({ isOpen, onClose, onAddYouTube, onAddManual }: Ad
 
   return (
     <div className="fixed inset-0 bg-black/70 flex items-center justify-center z-50 p-4">
-      <div className="bg-[#1a1a24] rounded-xl p-6 w-full max-w-md">
+      <div role="dialog" aria-modal="true" aria-labelledby="add-track-title" className="bg-[#1a1a24] rounded-xl p-6 w-full max-w-md max-h-[90dvh] overflow-y-auto">
         <div className="flex justify-between items-center mb-4">
-          <h2 className="text-xl font-bold text-[#00e0c6]">Add Track</h2>
-          <button onClick={onClose} className="text-[#888] hover:text-white">✕</button>
+          <h2 id="add-track-title" className="text-xl font-bold text-[#00e0c6]">Add Track</h2>
+          <button onClick={onClose} className="text-[#888] hover:text-white" aria-label="Close">✕</button>
         </div>
 
         {/* Mode toggle */}
         <div className="flex gap-2 mb-4">
           <button
             onClick={() => setMode('youtube')}
+            aria-pressed={mode === 'youtube'}
             className={`flex-1 py-2 rounded-lg text-sm font-medium transition-colors ${
               mode === 'youtube' ? 'bg-[#00e0c6] text-[#0f0f14]' : 'bg-[#0f0f14] text-[#888] border border-[#333]'
             }`}
@@ -65,6 +69,7 @@ export function AddTrackModal({ isOpen, onClose, onAddYouTube, onAddManual }: Ad
           </button>
           <button
             onClick={() => setMode('manual')}
+            aria-pressed={mode === 'manual'}
             className={`flex-1 py-2 rounded-lg text-sm font-medium transition-colors ${
               mode === 'manual' ? 'bg-[#00e0c6] text-[#0f0f14]' : 'bg-[#0f0f14] text-[#888] border border-[#333]'
             }`}
@@ -79,14 +84,14 @@ export function AddTrackModal({ isOpen, onClose, onAddYouTube, onAddManual }: Ad
               type="text"
               value={url}
               onChange={(e) => setUrl(e.target.value)}
-              placeholder="YouTube URL"
+              placeholder="YouTube URL" aria-label="YouTube URL"
               className="w-full px-3 py-2.5 bg-[#0f0f14] border border-[#333] rounded-lg text-white text-sm focus:outline-none focus:border-[#00e0c6]"
             />
             <input
               type="text"
               value={title}
               onChange={(e) => setTitle(e.target.value)}
-              placeholder="Track title (optional)"
+              placeholder="Track title (optional)" aria-label="Track title (optional)"
               className="w-full px-3 py-2.5 bg-[#0f0f14] border border-[#333] rounded-lg text-white text-sm focus:outline-none focus:border-[#00e0c6]"
             />
             {error && <p className="text-red-400 text-xs">{error}</p>}
@@ -104,12 +109,13 @@ export function AddTrackModal({ isOpen, onClose, onAddYouTube, onAddManual }: Ad
               type="text"
               value={title}
               onChange={(e) => setTitle(e.target.value)}
-              placeholder="Track title"
+              placeholder="Track title" aria-label="Track title"
               className="w-full px-3 py-2.5 bg-[#0f0f14] border border-[#333] rounded-lg text-white text-sm focus:outline-none focus:border-[#00e0c6]"
             />
             <div className="flex items-center gap-3">
-              <span className="text-sm text-[#888]">BPM:</span>
+              <label htmlFor="manual-bpm" className="text-sm text-[#888]">BPM:</label>
               <input
+                id="manual-bpm"
                 type="number"
                 value={bpm}
                 onChange={(e) => setBpm(Number(e.target.value))}

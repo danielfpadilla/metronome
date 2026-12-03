@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useEscapeKey } from '@/hooks/useEscapeKey';
 import type { Track, TimeSignature, Subdivision } from '@/types';
 
 export type TrackSettings = Pick<Track, 'timeSignature' | 'subdivision' | 'accentPattern'>;
@@ -25,6 +26,8 @@ export function SaveTrackModal({
   const [error, setError] = useState<string | null>(null);
   const [saving, setSaving] = useState(false);
 
+  useEscapeKey(onClose);
+
   const handleSave = async () => {
     const trimmed = title.trim();
     if (!trimmed) {
@@ -48,9 +51,9 @@ export function SaveTrackModal({
 
   return (
     <div className="fixed inset-0 bg-black/70 flex items-center justify-center z-50 p-4">
-      <div role="dialog" aria-modal="true" className="bg-[var(--surface)] rounded-xl p-6 w-full max-w-md border border-[var(--line)]">
+      <div role="dialog" aria-modal="true" aria-labelledby="save-track-title" className="bg-[var(--surface)] rounded-xl p-6 w-full max-w-md border border-[var(--line)]">
         <div className="flex justify-between items-center mb-4">
-          <h2 className="text-xl font-bold text-[var(--accent)]">Save Track</h2>
+          <h2 id="save-track-title" className="text-xl font-bold text-[var(--accent)]">Save Track</h2>
           <button onClick={onClose} className="text-[var(--ink-3)] hover:text-[var(--ink)] transition-colors" aria-label="Close">✕</button>
         </div>
 

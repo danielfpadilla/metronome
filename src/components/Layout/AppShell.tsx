@@ -19,11 +19,11 @@ export function AppShell({ children }: AppShellProps) {
   }, []);
 
   return (
-    <div className="flex h-screen bg-[var(--base)]">
+    <div className="flex h-dvh bg-[var(--base)]">
       {/* Desktop sidebar */}
       <aside className="hidden md:flex flex-col w-56 bg-[var(--surface)] border-r border-[var(--line)] p-4">
         <div className="text-xl font-bold text-[var(--accent)] mb-6">Metronome</div>
-        <nav className="space-y-1">
+        <nav aria-label="Main" className="space-y-1">
           {[
             { path: '/', label: 'Metronome', icon: '♪' },
             { path: '/library', label: 'Library', icon: '☰' },
@@ -35,7 +35,7 @@ export function AppShell({ children }: AppShellProps) {
               to={item.path}
               className="flex items-center gap-3 px-3 py-2 rounded-lg text-[var(--ink-2)] hover:text-[var(--ink)] hover:bg-[var(--surface-2)] transition-colors"
             >
-              <span>{item.icon}</span>
+              <span aria-hidden="true">{item.icon}</span>
               <span>{item.label}</span>
             </Link>
           ))}

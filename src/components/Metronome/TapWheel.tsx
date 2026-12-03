@@ -138,9 +138,6 @@ export function TapWheel({ onTap, onRotate, size = 300 }: TapWheelProps) {
       onTouchStart={handleWheelTouchStart}
       onTouchMove={handleWheelTouchMove}
       onTouchEnd={handleWheelTouchEnd}
-      role="button"
-      aria-label="Drag to adjust tempo"
-      tabIndex={0}
       className="relative select-none touch-none"
       style={{
         width: size,
@@ -151,7 +148,7 @@ export function TapWheel({ onTap, onRotate, size = 300 }: TapWheelProps) {
         filter: 'drop-shadow(0 8px 18px rgba(0,0,0,0.45))',
       }}
     >
-      <svg viewBox="0 0 200 200" className="absolute inset-0 h-full w-full pointer-events-none">
+      <svg viewBox="0 0 200 200" aria-hidden="true" className="absolute inset-0 h-full w-full pointer-events-none">
         <defs>
           <radialGradient id="dial-face" cx="50%" cy="42%" r="62%">
             <stop offset="0%" stopColor="#333338" />
